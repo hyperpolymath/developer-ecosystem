@@ -15,7 +15,7 @@ yarn = "latest"
 pnpm = "latest"
 pip = "latest"
 cargo = "latest"
-go-task = "latest"
+just = "latest"
 
 # Formatting & Linting
 gofmt = "latest"
@@ -50,7 +50,6 @@ PYTHONUNBUFFERED = "1"
 
 # Task runner alias
 [alias]
-task = "go-task"
 build = "cargo build --release || npm run build || go build"
 test = "cargo test || npm test || go test ./..."
 lint = "ruff check . || prettier --check . || black --check ."
