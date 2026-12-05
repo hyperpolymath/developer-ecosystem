@@ -1,7 +1,7 @@
 # Example Dockerfile using asdf-ghjk
 # This demonstrates how to use asdf and ghjk in a container
 
-FROM cgr.dev/chainguard/wolfi-base:22.04
+FROM cgr.dev/chainguard/wolfi-base:latest
 
 # Install system dependencies
 RUN apt-get update && apk add --no-cache -y \
