@@ -39,26 +39,27 @@ variable overrides the binary path (useful for testing).
 | Layer | Detail
 
 | *Transport* | V-lang `net.http` — conventional REST/JSON
-| *ABI* | Idris2 (`src/abi/`) — `Types.idr`, `Layout.idr`, `Foreign.idr`; `Handle` with `So (ptr /= 0)`, `Result` enum with round-trip proofs, `%default total`
+| *ABI* | Idris2 (`src/abi/`) — `Abi/Types.idr`, `Abi/Layout.idr`, `Abi/Foreign.idr`, package file `abi.ipkg`; `Handle` with `So (ptr /= 0)`, `Result` enum with round-trip proofs, `%default total`
 | *FFI* | Zig (`ffi/zig/`) — upgrade path to native transport without V
 | *Backend* | Gnosis CLI — path overridable via `GNOSIS_BIN`
 |===
 
 == ABI Proof Framework (In Progress)
 
-The Idris2 ABI layer (`src/abi/`) provides a proof framework — the structure
-and obligations are in place but not all proofs are complete:
+The Idris2 ABI layer (`src/abi/`) holds the project template's three modules
+and a package file, `abi.ipkg`. They type-check under Idris 2 0.8.0 with
+`%default total` and have no holes. No workflow or recipe checks them yet:
 
-* `Types.idr` — complete: `Handle` with `So (ptr /= 0)`, `Result` enum,
-  platform-aware `ptrSize`, `%default total`
-* `Layout.idr` — in progress: memory layout verification structure is present;
-  several proof obligations remain as documented holes (not hidden with
-  `believe_me` — the gaps are explicitly annotated)
-* `Foreign.idr` — in progress: `%foreign` C bindings declared; callback
-  safety implementation noted as TODO
+* `Abi/Types.idr` — `Handle` with `So (ptr /= 0)`, `Result` enum with its
+  integer codes and round-trip proofs, platform-aware `ptrSize`
+* `Abi/Layout.idr` — struct layout definitions, with alignment proved for
+  the template's one example struct; no struct of this package is described
+* `Abi/Foreign.idr` — `%foreign` C bindings for six of the eleven functions
+  that `ffi/zig/src/main.zig` declares with `export fn`; callback
+  registration is not among them
 
-The framework is sound and the obligations are clearly described — it is
-genuine in-progress verification work, not a finished proof.
+The proofs are the template's own. None is about the REST transport, so
+this is still a framework to build on, not a verified interface.
 
 == Differences from v-grpc
 

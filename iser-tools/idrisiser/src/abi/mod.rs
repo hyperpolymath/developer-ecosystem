@@ -3,7 +3,7 @@
 //
 // ABI module — Rust-side types mirroring the Idris2 ABI formal definitions.
 //
-// The Idris2 proofs in src/interface/abi/*.idr guarantee correctness at compile time.
+// The Idris2 proofs in src/interface/abi/Abi/*.idr guarantee correctness at compile time.
 // This Rust module provides runtime representations for:
 //   - Interface formats and contracts
 //   - Proof obligations and their discharge status
