@@ -1,7 +1,7 @@
 // Tlaiser Integration Tests
 //
 // Verify that the Zig FFI correctly implements the Idris2 ABI declared
-// in src/interface/abi/{Types,Layout,Foreign}.idr.
+// in src/interface/abi/Abi/{Types,Layout,Foreign}.idr.
 //
 // Tests cover: lifecycle, state extraction, TLA+ generation, TLC execution,
 // error handling, version info, memory safety, and thread safety.

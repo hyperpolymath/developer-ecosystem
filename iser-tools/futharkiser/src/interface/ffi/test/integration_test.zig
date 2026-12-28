@@ -1,7 +1,7 @@
 // Futharkiser Integration Tests
 //
 // Verify that the Zig FFI correctly implements the Idris2 ABI declared in
-// src/interface/abi/Foreign.idr. These tests exercise the full lifecycle:
+// src/interface/abi/Abi/Foreign.idr. These tests exercise the full lifecycle:
 // init, buffer allocation, compilation (stubbed), execution (stubbed), and cleanup.
 //
 // SPDX-License-Identifier: MPL-2.0

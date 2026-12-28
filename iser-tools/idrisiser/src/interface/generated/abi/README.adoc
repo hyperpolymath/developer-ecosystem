@@ -11,5 +11,5 @@ pipeline and can be consumed by any C-ABI-compatible language.
 
 * `idrisiser.h` — Public API: engine lifecycle, interface parsing, proof
   generation, proof compilation, wrapper emission, error handling.
-* Type definitions matching `Idrisiser.ABI.Types` (Result codes, format enums).
-* Function declarations matching `Idrisiser.ABI.Foreign` exports.
+* Type definitions matching `Abi.Types` (Result codes, format enums).
+* Function declarations matching `Abi.Foreign` exports.

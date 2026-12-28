@@ -1,7 +1,7 @@
 // Eclexiaiser FFI Build Configuration
 //
 // Builds the energy measurement and carbon tracking shared/static library.
-// The library implements the C-ABI declared in src/interface/abi/Foreign.idr.
+// The library implements the C-ABI declared in src/interface/abi/Abi/Foreign.idr.
 //
 // SPDX-License-Identifier: MPL-2.0
 // Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>

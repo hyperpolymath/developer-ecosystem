@@ -19,7 +19,7 @@ use std::fmt;
 // ---------------------------------------------------------------------------
 
 /// The three fundamental modalities of deontic logic, mirroring the Idris2
-/// ABI definition in `src/interface/abi/Types.idr`.
+/// ABI definition in `src/interface/abi/Abi/Types.idr`.
 ///
 /// - `Obligation`: The agent MUST perform the action.
 /// - `Permission`: The agent MAY perform the action.

@@ -1,6 +1,6 @@
 // Phronesiser FFI Implementation
 //
-// This module implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// This module implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // It provides the constraint evaluation engine for Phronesiser's ethical guardrails.
 // All types and layouts must match the Idris2 ABI definitions.
 //
@@ -27,7 +27,7 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 //==============================================================================
 
 /// Result codes (must match Idris2 Result type)

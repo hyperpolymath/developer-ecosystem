@@ -1,6 +1,6 @@
 // Tlaiser FFI Implementation
 //
-// Implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// Implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // Provides the state extraction engine, TLA+/PlusCal code generation, and
 // TLC model checker process management.
 //
@@ -36,11 +36,11 @@ fn clearError() void {
 }
 
 // ===========================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 // ===========================================================================
 
 /// Result codes for FFI operations.
-/// Integer values must match Tlaiser.ABI.Types.resultToInt exactly.
+/// Integer values must match Abi.Types.resultCode exactly.
 pub const Result = enum(c_int) {
     ok = 0,
     @"error" = 1,

@@ -1,7 +1,7 @@
 // Iseriser Integration Tests
 //
 // These tests verify that the Zig FFI correctly implements the Idris2 ABI
-// declarations from src/interface/abi/Foreign.idr.
+// declarations from src/interface/abi/Abi/Foreign.idr.
 //
 // The tests exercise the full generation pipeline: context creation,
 // language model loading, template expansion, and repo generation.

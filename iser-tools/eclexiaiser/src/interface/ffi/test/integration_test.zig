@@ -9,7 +9,7 @@
 const std = @import("std");
 const testing = std.testing;
 
-// Import FFI functions (C ABI, declared in src/interface/abi/Foreign.idr)
+// Import FFI functions (C ABI, declared in src/interface/abi/Abi/Foreign.idr)
 extern fn eclexiaiser_init() ?*opaque {};
 extern fn eclexiaiser_free(?*opaque {}) void;
 extern fn eclexiaiser_is_initialized(?*opaque {}) u32;

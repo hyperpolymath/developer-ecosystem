@@ -1,6 +1,6 @@
 // Julianiser FFI Implementation
 //
-// Implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// Implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // Handles Python/R source parsing dispatch and Julia code generation across
 // the ABI boundary. All types and layouts must match the Idris2 ABI definitions.
 //
@@ -27,7 +27,7 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match Julianiser.ABI.Types)
+// Core Types (must match Abi.Types)
 //==============================================================================
 
 /// Result codes (must match Idris2 Result type in Types.idr)

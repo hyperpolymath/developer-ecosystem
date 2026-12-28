@@ -3,7 +3,7 @@
 // Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
 //
 // These tests verify that the Zig FFI correctly implements the Idris2 ABI
-// defined in src/interface/abi/{Types,Layout,Foreign}.idr
+// defined in src/interface/abi/Abi/{Types,Layout,Foreign}.idr
 
 const std = @import("std");
 const testing = std.testing;

@@ -1,6 +1,6 @@
 // Eclexiaiser FFI Implementation
 //
-// This module implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// This module implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // Provides energy measurement (RAPL/IPMI), carbon intensity API queries,
 // budget enforcement, and sustainability report generation.
 //
@@ -29,7 +29,7 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 //==============================================================================
 
 /// Result codes (must match Idris2 Result type)

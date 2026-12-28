@@ -1,7 +1,7 @@
 // Tlaiser FFI Build Configuration
 //
 // Builds the Zig FFI shared/static library that implements the C-ABI bridge
-// declared in src/interface/abi/Foreign.idr. The resulting libtlaiser is
+// declared in src/interface/abi/Abi/Foreign.idr. The resulting libtlaiser is
 // linked by the Rust CLI to access the state extraction engine and TLC
 // model checker integration.
 //

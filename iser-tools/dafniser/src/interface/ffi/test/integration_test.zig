@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 //
 // These tests verify that the Zig FFI correctly implements the Idris2 ABI
-// defined in src/interface/abi/{Types,Layout,Foreign}.idr.
+// defined in src/interface/abi/Abi/{Types,Layout,Foreign}.idr.
 //
 // Test coverage:
 //   - Library lifecycle (init, free, double-free, null-safety)

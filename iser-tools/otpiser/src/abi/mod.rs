@@ -7,7 +7,7 @@
 // for supervision tree construction, strategy selection, and child spec management.
 
 /// OTP supervision strategies.
-/// Mirrors `Otpiser.ABI.Types.SupervisorStrategy` from Idris2.
+/// Mirrors `Abi.Types.SupervisorStrategy` from Idris2.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u32)]
 pub enum SupervisorStrategy {
@@ -20,7 +20,7 @@ pub enum SupervisorStrategy {
 }
 
 /// Child restart types.
-/// Mirrors `Otpiser.ABI.Types.ChildRestartType` from Idris2.
+/// Mirrors `Abi.Types.ChildRestartType` from Idris2.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u32)]
 pub enum ChildRestartType {
@@ -33,7 +33,7 @@ pub enum ChildRestartType {
 }
 
 /// Shutdown behaviour for a child process.
-/// Mirrors `Otpiser.ABI.Types.ShutdownType` from Idris2.
+/// Mirrors `Abi.Types.ShutdownType` from Idris2.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ShutdownType {
     /// Wait up to N milliseconds, then force kill.
@@ -45,7 +45,7 @@ pub enum ShutdownType {
 }
 
 /// Restart intensity configuration.
-/// Mirrors `Otpiser.ABI.Types.RestartIntensity` from Idris2.
+/// Mirrors `Abi.Types.RestartIntensity` from Idris2.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RestartIntensity {
     /// Maximum restart count in the time window.
@@ -65,7 +65,7 @@ impl Default for RestartIntensity {
 }
 
 /// Child specification for a supervised process.
-/// Mirrors `Otpiser.ABI.Types.ChildSpec` from Idris2.
+/// Mirrors `Abi.Types.ChildSpec` from Idris2.
 #[derive(Debug, Clone)]
 pub struct ChildSpec {
     /// Unique child identifier.
@@ -91,7 +91,7 @@ pub enum ChildType {
 }
 
 /// A node in the supervision tree.
-/// Mirrors `Otpiser.ABI.Types.ProcessTree` from Idris2.
+/// Mirrors `Abi.Types.ProcessTree` from Idris2.
 #[derive(Debug, Clone)]
 pub enum ProcessTree {
     /// A supervisor node with strategy, intensity, and children.
@@ -138,7 +138,7 @@ impl ProcessTree {
 }
 
 /// FFI result codes.
-/// Mirrors `Otpiser.ABI.Types.Result` from Idris2.
+/// Mirrors `Abi.Types.Result` from Idris2.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u32)]
 pub enum FfiResult {

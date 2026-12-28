@@ -1,6 +1,6 @@
 // Futharkiser FFI Implementation
 //
-// Implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// Implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // Bridges between the host application and Futhark-compiled GPU kernels.
 // All types and layouts must match the Idris2 ABI definitions in Types.idr.
 //
@@ -37,7 +37,7 @@ fn clearError() void {
 }
 
 // ===========================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 // ===========================================================================
 
 /// Result codes matching the Idris2 Result type in Types.idr.
