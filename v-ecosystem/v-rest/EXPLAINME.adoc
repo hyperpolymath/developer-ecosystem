@@ -67,18 +67,21 @@ SCM file path must be percent-encoded by the caller.
 
 == The Idris2 ABI Provides the Same Formal Guarantees as v-grpc
 
-[quote, src/abi/Types.idr]
+[quote, src/abi/Abi/Types.idr]
 ____
 %default total
 public export
-data Handle = MkHandle (ptr : Bits64)
+record Handle where
+  constructor MkHandle
+  ptr : Bits64
+  0 prf : So (ptr /= 0)
 public export
 ptrSize : Platform -> Nat
 ptrSize Linux = 64
 ptrSize WASM = 32
 ____
 
-`src/abi/Types.idr` is structurally identical to the `v-grpc` ABI —
+`src/abi/Abi/Types.idr` is structurally identical to the `v-grpc` ABI —
 `%default total`, `Handle` with implicit `So (ptr /= 0)` non-null
 precondition, `Result` with round-trip proofs by exhaustive case split,
 `ptrSize` as a dependent function from `Platform` to `Nat`. Both repos
@@ -89,9 +92,9 @@ path for a native transport layer.
 **Caveat:** Same caveat as v-grpc — `thisPlatform = Linux` is hardcoded;
 compile-time platform selection requires elaborator scripts not yet written.
 
-- Types: `src/abi/Types.idr` (`Handle`, `Result`, `Platform`, `ptrSize`)
-- Layout: `src/abi/Layout.idr`
-- FFI: `src/abi/Foreign.idr`
+- Types: `src/abi/Abi/Types.idr` (`Handle`, `Result`, `Platform`, `ptrSize`)
+- Layout: `src/abi/Abi/Layout.idr`
+- FFI: `src/abi/Abi/Foreign.idr`
 - Zig scaffold: `ffi/zig/`
 
 == Health Endpoint Returns Correct HTTP Status Codes
@@ -111,7 +114,7 @@ checks, Kubernetes liveness probes) that route traffic based on status code.
 
 Same path as v-grpc:
 
-1. Implement HTTP server in `ffi/zig/src/` using the existing `src/abi/Foreign.idr` bindings — no ABI changes needed
+1. Implement HTTP server in `ffi/zig/src/` using the existing `src/abi/Abi/Foreign.idr` bindings — no ABI changes needed
 2. Wire `ffi/zig/` to the Gnosis CLI wrappers (same four handlers)
 3. Drop `src/rest.v`; query-param parsing moves to Zig
 
@@ -122,9 +125,10 @@ Same path as v-grpc:
 | Path | Purpose
 
 | `src/rest.v` | V-lang REST transport: `GnosisHandler`, `Server`, four handlers, Gnosis CLI wrappers
-| `src/abi/Types.idr` | Idris2 ABI: `Handle`, `Result`, `Platform`, `ptrSize` — `%default total`
-| `src/abi/Layout.idr` | Memory layout verification
-| `src/abi/Foreign.idr` | `%foreign` C bindings for Zig FFI upgrade
+| `src/abi/Abi/Types.idr` | Idris2 ABI: `Handle`, `Result`, `Platform`, `ptrSize` — `%default total`
+| `src/abi/Abi/Layout.idr` | Memory layout verification
+| `src/abi/Abi/Foreign.idr` | `%foreign` C bindings for Zig FFI upgrade
+| `src/abi/abi.ipkg` | Idris2 package file for the three modules above
 | `ffi/zig/` | Zig FFI scaffold — upgrade path to native transport
 |===
 

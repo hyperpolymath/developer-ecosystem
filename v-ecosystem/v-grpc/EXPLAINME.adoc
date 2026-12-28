@@ -69,18 +69,21 @@ framing without the planned Zig FFI upgrade.
 
 == The Idris2 ABI Provides Formal Correctness Guarantees
 
-[quote, src/abi/Types.idr]
+[quote, src/abi/Abi/Types.idr]
 ____
 %default total
 public export
-data Handle = MkHandle (ptr : Bits64)
+record Handle where
+  constructor MkHandle
+  ptr : Bits64
+  0 prf : So (ptr /= 0)
 public export
 ptrSize : Platform -> Nat
 ptrSize Linux = 64
 ptrSize WASM = 32
 ____
 
-`src/abi/Types.idr` declares the gRPC ABI with `%default total` — all
+`src/abi/Abi/Types.idr` declares the gRPC ABI with `%default total` — all
 definitions are provably total by the Idris2 checker. `Handle` is a
 `Bits64` wrapper; `So (ptr /= 0)` is the non-null precondition (same
 pattern as `cookie-rebound`). `ptrSize` is a dependent function from
@@ -95,9 +98,9 @@ compile-time platform selection requires elaborator scripts not yet written.
 The Zig FFI layer in `ffi/zig/` is scaffolded but not yet connected to
 the V-lang transport.
 
-- Types: `src/abi/Types.idr` (`Handle`, `Result`, `Platform`, `ptrSize`)
-- Layout: `src/abi/Layout.idr` (memory layout verification)
-- FFI declarations: `src/abi/Foreign.idr` (`%foreign` C bindings)
+- Types: `src/abi/Abi/Types.idr` (`Handle`, `Result`, `Platform`, `ptrSize`)
+- Layout: `src/abi/Abi/Layout.idr` (memory layout verification)
+- FFI declarations: `src/abi/Abi/Foreign.idr` (`%foreign` C bindings)
 - Zig scaffold: `ffi/zig/`
 
 == Migration to Zig Is Straight-Line
@@ -107,7 +110,7 @@ in place. The V-lang transport layer (`src/grpc.v`) is the only component
 that needs replacing. The migration steps are:
 
 1. Implement an HTTP/2 + Protobuf server in `ffi/zig/src/` using the
-   existing `src/abi/Foreign.idr` FFI declarations — no ABI changes needed
+   existing `src/abi/Abi/Foreign.idr` FFI declarations — no ABI changes needed
 2. Wire `ffi/zig/` to the Gnosis CLI wrappers (already tested via V)
 3. Drop `src/grpc.v` and `src/generator.v`; the `.proto` → stub generation
    can move to a Zig-native protoc plugin
@@ -120,9 +123,10 @@ that needs replacing. The migration steps are:
 
 | `src/grpc.v` | V-lang gRPC-Web transport: `GRPCHandler`, `Server`, Gnosis CLI wrappers
 | `src/generator.v` | `v-protoc`: generates V-lang stubs from `.proto` files
-| `src/abi/Types.idr` | Idris2 ABI: `Handle`, `Result`, `Platform`, `ptrSize` — `%default total`
-| `src/abi/Layout.idr` | Memory layout verification for gRPC struct layouts
-| `src/abi/Foreign.idr` | `%foreign` C bindings to the Zig FFI layer
+| `src/abi/Abi/Types.idr` | Idris2 ABI: `Handle`, `Result`, `Platform`, `ptrSize` — `%default total`
+| `src/abi/Abi/Layout.idr` | Memory layout verification for gRPC struct layouts
+| `src/abi/Abi/Foreign.idr` | `%foreign` C bindings to the Zig FFI layer
+| `src/abi/abi.ipkg` | Idris2 package file for the three modules above
 | `ffi/zig/` | Zig FFI scaffold — planned HTTP/2 + Protobuf transport
 |===
 
