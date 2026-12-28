@@ -1,7 +1,7 @@
 // Idrisiser FFI Build Configuration
 //
 // Builds the Zig FFI shared and static libraries that implement the
-// C-compatible functions declared in src/interface/abi/Foreign.idr.
+// C-compatible functions declared in src/interface/abi/Abi/Foreign.idr.
 //
 // SPDX-License-Identifier: MPL-2.0
 // Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>

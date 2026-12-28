@@ -1,7 +1,7 @@
 // Lustreiser Integration Tests
 //
 // These tests verify that the Zig FFI correctly implements the Idris2 ABI
-// declared in src/interface/abi/Foreign.idr. Each test exercises a specific
+// declared in src/interface/abi/Abi/Foreign.idr. Each test exercises a specific
 // FFI function and checks that return values, error codes, and state
 // transitions match the formal ABI specification.
 //

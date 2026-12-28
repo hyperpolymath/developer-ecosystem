@@ -2,7 +2,7 @@
 //
 // Builds the shared and static libraries for the Lustre compilation
 // and timing analysis FFI. The output libraries (liblustreiser.so/.a)
-// implement the C-ABI functions declared in src/interface/abi/Foreign.idr.
+// implement the C-ABI functions declared in src/interface/abi/Abi/Foreign.idr.
 //
 // SPDX-License-Identifier: MPL-2.0
 // Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>

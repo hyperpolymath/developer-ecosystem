@@ -11,7 +11,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// FFI result codes. Must match Idrisiser.ABI.Types.Result.
+/// FFI result codes. Must match Abi.Types.Result.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[repr(i32)]
 pub enum FfiResult {

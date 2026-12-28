@@ -1,6 +1,6 @@
 // BQNiser FFI Implementation — CBQN Runtime Bridge
 //
-// This module implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// This module implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // It wraps the CBQN C API (bqnffi.h) to provide a safe, lifecycle-managed bridge
 // for evaluating BQN expressions and reading/writing BQN array values.
 //
@@ -31,7 +31,7 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 //==============================================================================
 
 /// Result codes — must match Idris2 Result type in Types.idr.

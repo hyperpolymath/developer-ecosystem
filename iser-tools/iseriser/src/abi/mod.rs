@@ -3,7 +3,7 @@
 //
 // ABI module for iseriser.
 // Rust-side types mirroring the Idris2 ABI formal definitions in
-// src/interface/abi/Types.idr.  The Idris2 proofs guarantee correctness
+// src/interface/abi/Abi/Types.idr.  The Idris2 proofs guarantee correctness
 // at the ABI boundary; this module provides runtime representations.
 
 use serde::{Deserialize, Serialize};

@@ -1,6 +1,6 @@
 // Otpiser FFI Implementation
 //
-// This module implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// This module implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // All types and layouts must match the Idris2 ABI definitions.
 // Provides supervision tree construction, validation, and Elixir code emission.
 //
@@ -26,7 +26,7 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 //==============================================================================
 
 /// Result codes (must match Idris2 Result type)

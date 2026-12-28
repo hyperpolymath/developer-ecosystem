@@ -1,6 +1,6 @@
 // Ponyiser FFI Implementation
 //
-// This module implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// This module implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // All types and layouts must match the Idris2 ABI definitions.
 //
 // Ponyiser wraps concurrent code in Pony reference capabilities for data-race
@@ -33,7 +33,7 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 //==============================================================================
 
 /// Pony reference capabilities.

@@ -1,6 +1,6 @@
 // Wokelangiser FFI Implementation
 //
-// Implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// Implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // Provides consent injection, accessibility checking, i18n formatting, and
 // cultural sensitivity analysis through a C ABI bridge.
 //
@@ -30,7 +30,7 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 //==============================================================================
 
 /// Result codes (must match Idris2 Result type in Types.idr)

@@ -1,6 +1,6 @@
 // Idrisiser FFI Implementation
 //
-// This module implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// This module implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // All types, result codes, and function signatures must exactly match the Idris2 ABI
 // definitions.  The Zig layer handles memory allocation, error storage, and the
 // concrete implementation of proof engine operations that Idris2 calls through FFI.
@@ -29,7 +29,7 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match Idrisiser.ABI.Types)
+// Core Types (must match Abi.Types)
 //==============================================================================
 
 /// Result codes matching the Idris2 Result type in Types.idr.

@@ -81,13 +81,13 @@ abi)
 
 |Codegen |`+src/codegen/+` |Generate reversible wrappers
 
-|ABI Types |`+src/interface/abi/Types.idr+` |ReversibleOperation,
+|ABI Types |`+src/interface/abi/Abi/Types.idr+` |ReversibleOperation,
 InverseProof, AuditEntry, StateSnapshot, UndoStack
 
-|ABI Layout |`+src/interface/abi/Layout.idr+` |C-ABI struct layouts with
+|ABI Layout |`+src/interface/abi/Abi/Layout.idr+` |C-ABI struct layouts with
 alignment proofs
 
-|ABI Foreign |`+src/interface/abi/Foreign.idr+` |FFI function
+|ABI Foreign |`+src/interface/abi/Abi/Foreign.idr+` |FFI function
 declarations
 
 |FFI Impl |`+src/interface/ffi/src/main.zig+` |Zig implementation of all

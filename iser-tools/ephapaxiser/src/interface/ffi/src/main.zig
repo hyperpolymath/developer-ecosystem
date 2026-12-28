@@ -1,6 +1,6 @@
 // Ephapaxiser FFI Implementation
 //
-// This module implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// This module implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // All types and layouts must match the Idris2 ABI definitions.
 //
 // Ephapaxiser enforces single-use linear type semantics on resources. The FFI
@@ -31,10 +31,10 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 //==============================================================================
 
-/// Result codes (must match Idris2 Result type in Ephapaxiser.ABI.Types)
+/// Result codes (must match Idris2 Result type in Abi.Types)
 pub const Result = enum(c_int) {
     ok = 0,
     @"error" = 1,
@@ -73,7 +73,7 @@ pub const UsageCount = enum(u32) {
 };
 
 /// Tracked resource: a raw resource handle with linearity metadata.
-/// Layout must match Ephapaxiser.ABI.Layout.resourceTrackerLayout:
+/// Layout must match Abi.Layout.resourceTrackerLayout:
 ///   handle    : u64 (8 bytes, offset 0)
 ///   kind      : u32 (4 bytes, offset 8)
 ///   lifecycle : u32 (4 bytes, offset 12)

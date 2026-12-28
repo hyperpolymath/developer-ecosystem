@@ -1,0 +1,18 @@
+-- SPDX-License-Identifier: MPL-2.0
+-- Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
+-- Idris2 package for the ABI modules in Abi/: Abi.Types, Abi.Layout and
+-- Abi.Foreign.
+--
+-- Typecheck from this directory:  idris2 --typecheck abi.ipkg
+
+package abi
+
+brief = "Atsiser ABI: ownership types, struct layouts and FFI bindings"
+
+sourcedir = "."
+
+depends = base
+
+modules = Abi.Types
+        , Abi.Layout
+        , Abi.Foreign

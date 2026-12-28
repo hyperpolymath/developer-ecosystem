@@ -41,13 +41,13 @@ annotations
 
 |`+src/abi/+` |Rust |Runtime types mirroring Idris2 ABI definitions
 
-|`+src/interface/abi/Types.idr+` |Idris2 |RefCapability, Actor,
+|`+src/interface/abi/Abi/Types.idr+` |Idris2 |RefCapability, Actor,
 Behaviour, CausalMessage, CapabilitySubtyping
 
-|`+src/interface/abi/Layout.idr+` |Idris2 |Actor mailbox layout,
+|`+src/interface/abi/Abi/Layout.idr+` |Idris2 |Actor mailbox layout,
 capability-annotated fields, C ABI proofs
 
-|`+src/interface/abi/Foreign.idr+` |Idris2 |FFI declarations: capability
+|`+src/interface/abi/Abi/Foreign.idr+` |Idris2 |FFI declarations: capability
 inference, subtyping, sendability, codegen
 
 |`+src/interface/ffi/src/main.zig+` |Zig |FFI implementation: capability

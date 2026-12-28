@@ -1,11 +1,11 @@
 // Idrisiser ABI ↔ FFI Integration Tests
 //
 // These tests verify that the Zig FFI correctly implements the Idris2 ABI
-// contract declared in src/interface/abi/Foreign.idr.  Every exported function
+// contract declared in src/interface/abi/Abi/Foreign.idr.  Every exported function
 // is tested for:
 //   - Correct behaviour with valid inputs
 //   - Null-safety (null handle, null pointer arguments)
-//   - Correct error codes matching Idrisiser.ABI.Types.Result
+//   - Correct error codes matching Abi.Types.Result
 //   - Correct operation ordering (parse → generate → compile → emit)
 //
 // SPDX-License-Identifier: MPL-2.0

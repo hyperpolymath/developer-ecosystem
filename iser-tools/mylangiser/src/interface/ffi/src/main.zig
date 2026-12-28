@@ -1,6 +1,6 @@
 // Mylangiser FFI Implementation
 //
-// Implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// Implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // Provides the runtime for API surface analysis, complexity scoring,
 // disclosure-level assignment, and layered wrapper generation.
 //
@@ -29,7 +29,7 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 //==============================================================================
 
 /// Result codes (must match Idris2 Result type)

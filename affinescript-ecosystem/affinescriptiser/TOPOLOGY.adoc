@@ -76,14 +76,14 @@ modules
 [width="100%",cols="24%,40%,36%",options="header",]
 |===
 |Path |Language |Purpose
-|`+src/interface/abi/Types.idr+` |Idris2 |ABI type definitions:
+|`+src/interface/abi/Abi/Types.idr+` |Idris2 |ABI type definitions:
 `+ResourceKind+`, `+Linearity+`, `+Ownership+`, platform detection,
 opaque handles, memory layout proofs
 
-|`+src/interface/abi/Layout.idr+` |Idris2 |WASM memory layout proofs:
+|`+src/interface/abi/Abi/Layout.idr+` |Idris2 |WASM memory layout proofs:
 alignment, padding, struct field layout, C ABI compliance
 
-|`+src/interface/abi/Foreign.idr+` |Idris2 |FFI declarations: library
+|`+src/interface/abi/Abi/Foreign.idr+` |Idris2 |FFI declarations: library
 lifecycle, core operations, string/buffer ops, error handling, version
 info, callbacks
 

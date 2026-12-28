@@ -77,10 +77,10 @@ wokelangiser.toml (manifest)
 === Module Dependency Graph
 
 ....
-Wokelangiser.ABI.Types
+Abi.Types
     ^           ^
     |           |
-Wokelangiser.ABI.Layout    Wokelangiser.ABI.Foreign
+Abi.Layout    Abi.Foreign
                                     |
                                     v
                             libwokelangiser (Zig)

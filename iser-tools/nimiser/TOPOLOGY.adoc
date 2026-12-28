@@ -68,13 +68,13 @@ generics
 
 |ABI (Rust) |`+src/abi/mod.rs+` |Rust-side ABI types mirroring Idris2
 
-|ABI (Idris2) |`+src/interface/abi/Types.idr+` |Formal type definitions:
+|ABI (Idris2) |`+src/interface/abi/Abi/Types.idr+` |Formal type definitions:
 NimTemplate, NimMacro, CompileTimeAST, CBackend, NimObject
 
-|Layout (Idris2) |`+src/interface/abi/Layout.idr+` |Memory layout proofs
+|Layout (Idris2) |`+src/interface/abi/Abi/Layout.idr+` |Memory layout proofs
 for Nim objects exported as C structs
 
-|Foreign (Idris2) |`+src/interface/abi/Foreign.idr+` |FFI declarations:
+|Foreign (Idris2) |`+src/interface/abi/Abi/Foreign.idr+` |FFI declarations:
 nimiser_init, nimiser_compile, nimiser_gen_template, etc.
 
 |FFI (Zig) |`+src/interface/ffi/src/main.zig+` |C-ABI implementation of

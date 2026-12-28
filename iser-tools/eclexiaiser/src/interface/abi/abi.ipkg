@@ -1,0 +1,17 @@
+-- SPDX-License-Identifier: MPL-2.0
+-- Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
+-- Idris2 package for the ABI modules in Abi/.
+--
+-- Typecheck from this directory:  idris2 --typecheck abi.ipkg
+
+package abi
+
+brief = "Eclexiaiser ABI: result codes, handle, domain types, layouts, FFI bindings"
+
+sourcedir = "."
+
+depends = base
+
+modules = Abi.Types
+        , Abi.Layout
+        , Abi.Foreign

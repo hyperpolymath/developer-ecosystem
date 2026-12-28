@@ -1,6 +1,6 @@
 // Lustreiser FFI Implementation
 //
-// This module implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// This module implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // It provides the Lustre compilation pipeline: dataflow analysis, node generation,
 // clock calculus validation, WCET analysis, and C code generation.
 //
@@ -30,7 +30,7 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 //==============================================================================
 
 /// Result codes for FFI operations.

@@ -1,6 +1,6 @@
 // Oblibeniser FFI Implementation
 //
-// This module implements the C-compatible FFI declared in src/interface/abi/Foreign.idr.
+// This module implements the C-compatible FFI declared in src/interface/abi/Abi/Foreign.idr.
 // All types and layouts must match the Idris2 ABI definitions.
 // Provides: operation recording, inverse computation, audit trail, undo stack.
 //
@@ -27,7 +27,7 @@ fn clearError() void {
 }
 
 //==============================================================================
-// Core Types (must match src/interface/abi/Types.idr)
+// Core Types (must match src/interface/abi/Abi/Types.idr)
 //==============================================================================
 
 /// Result codes (must match Idris2 Result type in Types.idr)
@@ -43,7 +43,7 @@ pub const Result = enum(c_int) {
 };
 
 /// State snapshot — captures system state before/after an operation.
-/// Layout must match Oblibeniser.ABI.Types.StateSnapshot (40 bytes, align 8).
+/// Layout must match Abi.Types.StateSnapshot (40 bytes, align 8).
 pub const StateSnapshot = extern struct {
     snapshot_id: u64,
     timestamp: u64,
@@ -54,7 +54,7 @@ pub const StateSnapshot = extern struct {
 };
 
 /// Audit entry — records who performed what operation, when.
-/// Layout must match Oblibeniser.ABI.Layout.auditEntryLayout (64 bytes, align 8).
+/// Layout must match Abi.Layout.auditEntryLayout (64 bytes, align 8).
 pub const AuditEntry = extern struct {
     sequence_no: u64,
     timestamp: u64,

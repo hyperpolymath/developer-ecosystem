@@ -69,13 +69,13 @@ dafniser.toml
 |Codegen |`+src/codegen/+` |Dafny source generation with verification
 annotations
 
-|ABI Types |`+src/interface/abi/Types.idr+` |Precondition,
+|ABI Types |`+src/interface/abi/Abi/Types.idr+` |Precondition,
 Postcondition, LoopInvariant, GhostVariable, Lemma, VerificationResult
 
-|ABI Layout |`+src/interface/abi/Layout.idr+` |Spec tree memory layout,
+|ABI Layout |`+src/interface/abi/Abi/Layout.idr+` |Spec tree memory layout,
 field alignment proofs
 
-|ABI Foreign |`+src/interface/abi/Foreign.idr+` |FFI declarations for
+|ABI Foreign |`+src/interface/abi/Abi/Foreign.idr+` |FFI declarations for
 Dafny compilation and Z3 invocation
 
 |FFI Impl |`+src/interface/ffi/src/main.zig+` |C-ABI implementation of
